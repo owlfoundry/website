@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { organizationUrl, owlAuth } from "../data/projects";
+import { owlAuth } from "../data/projects";
 ---
 
 <BaseLayout
@@ -9,42 +9,17 @@ import { organizationUrl, owlAuth } from "../data/projects";
 >
   <div class="shell page-stack">
     <section class="not-found" aria-labelledby="not-found-title">
-      <div>
-        <p class="mono marker-label">HTTP / 404</p>
-        <h1 id="not-found-title">Page not found.</h1>
-        <p class="lead">
-          This address does not point to a page. Pick a destination below to get
-          back on track.
-        </p>
-        <div class="actions">
-          <a class="button primary" href="/"
-            ><span aria-hidden="true">←</span> Home</a
-          >
-          <a class="button" href="/blog/"
-            >Blog <span class="arrow-right" aria-hidden="true">→</span></a
-          >
-        </div>
+      <p class="eyebrow">404</p>
+      <h1 id="not-found-title" class="display">Page not found.</h1>
+      <p class="lead">This page doesn't exist.</p>
+      <div class="actions">
+        <a class="button primary" href="/"
+          ><span aria-hidden="true">←</span> Home</a
+        >
+        <a class="button" href={owlAuth.docsUrl}
+          >OwlAuth docs <span class="ext-arrow" aria-hidden="true">↗</span></a
+        >
       </div>
-      <aside class="recovery" aria-labelledby="recovery-title">
-        <header class="recovery-header">
-          <p id="recovery-title" class="mono">Project resources</p>
-          <span class="mono">OF / NAV</span>
-        </header>
-        <div class="recovery-links">
-          <a href={owlAuth.docsUrl}>
-            <span>OwlAuth documentation</span>
-            <span class="ext-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href={organizationUrl}>
-            <span>OwlFoundry on GitHub</span>
-            <span class="ext-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href="/rss.xml">
-            <span>Blog RSS feed</span>
-            <span class="ext-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </aside>
     </section>
   </div>
 </BaseLayout>

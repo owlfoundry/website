@@ -1,8 +1,5 @@
 <figure class="architecture">
-  <figcaption class="architecture-header">
-    <span class="mono">OwlAuth topology</span>
-    <span class="mono architecture-fig">FIG. 01</span>
-  </figcaption>
+  <figcaption class="architecture-header">OwlAuth topology</figcaption>
   <div class="architecture-drawing technical-grid">
     <svg
       class="arch-wide"
@@ -173,21 +170,13 @@
   }
 
   .architecture-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.68rem 1rem;
+    padding: 0.7rem 1rem;
     border-bottom: 1px solid var(--line);
     background: var(--quiet);
-  }
-
-  .architecture-header .mono:first-child {
-    color: var(--ink);
-  }
-
-  .architecture-fig {
-    font-size: 0.68rem;
+    color: var(--subtle);
+    font: 500 0.7rem/1.4 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .architecture-drawing {
@@ -284,23 +273,23 @@
   .t-router,
   .t-store {
     fill: var(--ink);
-    font-family: "Inter Variable", Inter, system-ui, sans-serif;
-    letter-spacing: -0.02em;
+    font-family: var(--sans);
+    letter-spacing: -0.01em;
   }
 
   .t-title {
-    font-size: 15.5px;
-    font-weight: 650;
+    font-size: 15px;
+    font-weight: 560;
   }
 
   .t-router {
     font-size: 13.5px;
-    font-weight: 610;
+    font-weight: 520;
   }
 
   .t-store {
     font-size: 16px;
-    font-weight: 680;
+    font-weight: 580;
   }
 
   .t-tag,
@@ -308,8 +297,8 @@
   .t-meta,
   .t-store-tag {
     font-family: var(--mono);
-    font-weight: 540;
-    letter-spacing: 0.03em;
+    font-weight: 450;
+    letter-spacing: 0.04em;
   }
 
   .t-tag {

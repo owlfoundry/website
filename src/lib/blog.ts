@@ -4,7 +4,7 @@ export type BlogPost = CollectionEntry<"blog">;
 
 export const blogTitle = "OwlFoundry Blog";
 export const blogDescription =
-  "Engineering notes, design decisions, and release write-ups from OwlFoundry.";
+  "Engineering notes and release write-ups from OwlFoundry.";
 
 const dateFormat = new Intl.DateTimeFormat("en", {
   year: "numeric",

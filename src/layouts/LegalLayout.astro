@@ -4,24 +4,23 @@ import BaseLayout from "./BaseLayout.astro";
 interface Props {
   heading: string;
   description: string;
-  index: string;
   sections: { id: string; label: string }[];
 }
 
-const { heading, description, index, sections } = Astro.props;
+const { heading, description, sections } = Astro.props;
 ---
 
 <BaseLayout title={`${heading} | OwlFoundry`} description={description}>
   <article class="shell page-stack legal-page">
     <header class="page-heading">
-      <p class="mono marker-label">Legal / {index}</p>
-      <h1>{heading}</h1>
-      <p class="legal-effective-date mono"><slot name="effective" /></p>
+      <p class="eyebrow">Legal</p>
+      <h1 class="display">{heading}</h1>
+      <p class="legal-effective-date"><slot name="effective" /></p>
     </header>
 
     <div class="legal-body">
       <nav class="legal-toc" aria-labelledby="toc-title">
-        <p id="toc-title" class="mono">On this page</p>
+        <p id="toc-title" class="eyebrow">On this page</p>
         <ol>
           {
             sections.map(({ id, label }) => (

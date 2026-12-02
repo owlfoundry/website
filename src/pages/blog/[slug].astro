@@ -31,26 +31,26 @@ const { title, description, pubDate, updatedDate, author, tags } = post.data;
 >
   <article class="shell page-stack blog-article">
     <header class="page-heading">
-      <p class="mono marker-label">OwlFoundry journal</p>
-      <h1>{title}</h1>
+      <p class="eyebrow">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {" · "}
+        {readingTime(post.body)}
+      </p>
+      <h1 class="display">{title}</h1>
       <p class="lead">{description}</p>
-      <ul class="article-meta mono" aria-label="Article details">
-        <li>
-          <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
-        </li>
-        <li>{readingTime(post.body)}</li>
-        <li>{author}</li>
+      <p class="article-byline">
+        {author}
         {
           updatedDate && (
-            <li>
-              Updated{" "}
+            <>
+              {" · Updated "}
               <time datetime={updatedDate.toISOString()}>
                 {formatDate(updatedDate)}
               </time>
-            </li>
+            </>
           )
         }
-      </ul>
+      </p>
       {
         tags.length > 0 && (
           <ul class="article-tags" aria-label="Tags">
@@ -64,11 +64,9 @@ const { title, description, pubDate, updatedDate, author, tags } = post.data;
     <div class="prose"><Content /></div>
     <footer class="article-footer">
       <a class="text-link" href="/blog/"
-        ><span aria-hidden="true">←</span> Back to blog</a
+        ><span aria-hidden="true">←</span> All posts</a
       >
-      <a class="text-link" href="/rss.xml"
-        >RSS feed <span aria-hidden="true">↗</span></a
-      >
+      <a class="text-link" href="/rss.xml">RSS</a>
     </footer>
   </article>
 </BaseLayout>

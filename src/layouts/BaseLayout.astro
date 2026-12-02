@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import OwlMark from "../components/OwlMark.astro";
-import { organizationUrl, owlAuth, projects } from "../data/projects";
+import { organizationUrl, owlAuth } from "../data/projects";
 
 interface Props {
   title?: string;
@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title = "OwlFoundry — Open-source infrastructure",
-  description = "OwlFoundry builds self-hostable, open-source infrastructure with clear boundaries and a straightforward operational model.",
+  description = "OwlFoundry builds self-hostable, open-source infrastructure with clear boundaries.",
   type = "website",
 } = Astro.props;
 
@@ -65,7 +65,7 @@ const isBlogIndex = Astro.url.pathname === "/blog/";
     <header class="site-header">
       <div class="site-header-inner shell">
         <a class="wordmark" href="/" aria-label="OwlFoundry home">
-          <OwlMark size={30} />
+          <OwlMark size={28} />
           <span>OwlFoundry</span>
         </a>
         <nav class="site-nav" aria-label="Primary">
@@ -92,58 +92,22 @@ const isBlogIndex = Astro.url.pathname === "/blog/";
     <main id="main" tabindex="-1"><slot /></main>
 
     <footer class="site-footer">
-      <div class="shell">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <a class="wordmark" href="/" aria-label="OwlFoundry home">
-              <OwlMark size={26} />
-              <span>OwlFoundry</span>
-            </a>
-            <p>
-              Open-source infrastructure.<br />Built to run on your terms.
-            </p>
-          </div>
-          <nav aria-label="Projects">
-            <p>Projects</p>
-            <ul>
-              {
-                projects.map((project) => (
-                  <li>
-                    <a href={`/#${project.id}`}>{project.name}</a>
-                  </li>
-                ))
-              }
-            </ul>
-          </nav>
-          <nav aria-label="Resources">
-            <p>Resources</p>
-            <ul>
-              <li>
-                <a href={owlAuth.docsUrl}
-                  >Docs <span class="ext-arrow" aria-hidden="true">↗</span></a
-                >
-              </li>
-              <li><a href="/blog/">Blog</a></li>
-              <li><a href="/rss.xml">RSS</a></li>
-              <li>
-                <a href={organizationUrl}
-                  >GitHub <span class="ext-arrow" aria-hidden="true">↗</span></a
-                >
-              </li>
-            </ul>
-          </nav>
-          <nav aria-label="Legal">
-            <p>Legal</p>
-            <ul>
-              <li><a href="/privacy/">Privacy</a></li>
-              <li><a href="/terms/">Terms</a></li>
-            </ul>
-          </nav>
+      <div class="shell footer-inner">
+        <div class="footer-brand">
+          <a class="wordmark" href="/" aria-label="OwlFoundry home">
+            <OwlMark size={22} />
+            <span>OwlFoundry</span>
+          </a>
+          <small>&copy; {new Date().getUTCFullYear()}</small>
         </div>
-        <div class="footer-baseline">
-          <small>&copy; {new Date().getUTCFullYear()} OwlFoundry</small>
-          <small>Self-hosted · Open source</small>
-        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href={owlAuth.docsUrl}>Docs</a>
+          <a href="/blog/">Blog</a>
+          <a href="/rss.xml">RSS</a>
+          <a href={organizationUrl}>GitHub</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
+        </nav>
       </div>
     </footer>
   </body>
