@@ -1,0 +1,84 @@
+---
+interface Props {
+  command: string;
+}
+
+const { command } = Astro.props;
+---
+
+<div class="copy-command">
+  <div class="command-line">
+    <span class="command-prompt" aria-hidden="true">$</span>
+    <div class="command-scroll" tabindex="0" aria-label="Install command">
+      <code>{command}</code>
+    </div>
+    <button type="button" class="copy-button" hidden>
+      <svg
+        class="icon-copy"
+        width="14"
+        height="14"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.35"
+        aria-hidden="true"
+      >
+        <rect x="5.5" y="5.5" width="8" height="8" rx="1.25"></rect>
+        <path
+          d="M10.5 4V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1H4"
+          stroke-linecap="round"></path>
+      </svg>
+      <svg
+        class="icon-check"
+        width="14"
+        height="14"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        aria-hidden="true"
+      >
+        <path
+          d="m3.25 8.5 3 3 6.5-7"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+      <span class="copy-label">Copy</span>
+      <span class="sr-only"> install command</span>
+    </button>
+  </div>
+  <span class="copy-status sr-only" role="status" aria-live="polite"></span>
+</div>
+
+<script>
+  if (navigator.clipboard?.writeText) {
+    for (const group of document.querySelectorAll(".copy-command")) {
+      const button = group.querySelector<HTMLButtonElement>(".copy-button");
+      const label = group.querySelector<HTMLElement>(".copy-label");
+      const command = group.querySelector("code")?.textContent;
+      const status = group.querySelector(".copy-status");
+      if (!button || !label || !command || !status) continue;
+
+      let resetTimer: number | undefined;
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        window.clearTimeout(resetTimer);
+        status.textContent = "";
+        try {
+          await navigator.clipboard.writeText(command);
+          button.dataset.copied = "true";
+          label.textContent = "Copied";
+          status.textContent = "Command copied.";
+          resetTimer = window.setTimeout(() => {
+            delete button.dataset.copied;
+            label.textContent = "Copy";
+          }, 2200);
+        } catch {
+          status.classList.remove("sr-only");
+          status.textContent =
+            "Copy unavailable. Select the command to copy it.";
+        }
+      });
+    }
+  }
+</script>

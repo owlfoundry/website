@@ -1,0 +1,32 @@
+---
+interface Props {
+  size?: number;
+}
+
+const { size = 32 } = Astro.props;
+---
+
+<svg
+  class="owl-mark"
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  aria-hidden="true"
+  focusable="false"
+>
+  <rect width="64" height="64" rx="14" fill="var(--mark-case, var(--ink))"
+  ></rect>
+  <path
+    fill="var(--mark-face, var(--canvas))"
+    d="M13 14.5 24.3 20A21.7 21.7 0 0 1 32 18.6c2.7 0 5.3.5 7.7 1.4L51 14.5v17.3C51 44.1 42.5 52 32 52s-19-7.9-19-20.2V14.5Z"
+  ></path>
+  <circle cx="23.5" cy="31" r="7.5" fill="var(--mark-case, var(--ink))"
+  ></circle>
+  <circle cx="40.5" cy="31" r="7.5" fill="var(--mark-case, var(--ink))"
+  ></circle>
+  <circle cx="23.5" cy="31" r="2.5" fill="var(--mark-face, var(--canvas))"
+  ></circle>
+  <circle cx="40.5" cy="31" r="2.5" fill="var(--mark-face, var(--canvas))"
+  ></circle>
+  <path fill="var(--mark-case, var(--ink))" d="m32 35 4.5 5.5h-9L32 35Z"></path>
+</svg>

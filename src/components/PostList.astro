@@ -1,0 +1,32 @@
+---
+import { formatDate, postPath, readingTime, type BlogPost } from "../lib/blog";
+
+interface Props {
+  posts: BlogPost[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="post-list">
+  {
+    posts.map((post) => (
+      <li>
+        <div class="post-list-meta mono">
+          <time datetime={post.data.pubDate.toISOString()}>
+            {formatDate(post.data.pubDate)}
+          </time>
+          <span>{readingTime(post.body)}</span>
+        </div>
+        <div>
+          <h3>
+            <a href={postPath(post)}>
+              {post.data.title} <span aria-hidden="true">→</span>
+            </a>
+          </h3>
+          <p>{post.data.description}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>

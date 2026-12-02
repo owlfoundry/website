@@ -1,20 +1,25 @@
 ---
-import "@fontsource-variable/inter";
 import "../styles/global.css";
+import OwlMark from "../components/OwlMark.astro";
+import { organizationUrl, owlAuth, projects } from "../data/projects";
 
 interface Props {
   title?: string;
   description?: string;
+  type?: "website" | "article";
 }
 
 const {
-  title = "OwlFoundry",
-  description = "OwlFoundry builds practical open-source infrastructure for developers and teams.",
+  title = "OwlFoundry — Open-source infrastructure",
+  description = "OwlFoundry builds self-hostable, open-source infrastructure with clear boundaries and a straightforward operational model.",
+  type = "website",
 } = Astro.props;
 
-const canonicalUrl = Astro.site
-  ? new URL(Astro.url.pathname, Astro.site)
-  : Astro.url;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const socialImage = new URL("/og-image.png", Astro.site ?? Astro.url);
+const isHome = Astro.url.pathname === "/";
+const isBlog = /^\/blog(?:\/|$)/.test(Astro.url.pathname);
+const isBlogIndex = Astro.url.pathname === "/blog/";
 ---
 
 <!doctype html>
@@ -23,39 +28,123 @@ const canonicalUrl = Astro.site
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f7f5" />
-    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f7faf9" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="OwlFoundry Blog"
+      href="/rss.xml"
+    />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="OwlFoundry" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="OwlFoundry — Infrastructure you can own."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta
+      name="twitter:image:alt"
+      content="OwlFoundry — Infrastructure you can own."
+    />
     <title>{title}</title>
   </head>
   <body>
-    <main>
-      <header class="site-header">
-        <a class="wordmark" href="/" aria-label="OwlFoundry home">OwlFoundry</a>
-        <nav aria-label="Primary navigation">
-          <a class="nav-link" href="https://github.com/owlfoundry">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header-inner shell">
+        <a class="wordmark" href="/" aria-label="OwlFoundry home">
+          <OwlMark size={30} />
+          <span>OwlFoundry</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <a
+            href="/#projects"
+            class:list={{ active: isHome }}
+            aria-current={isHome ? "location" : undefined}>Projects</a
+          >
+          <a
+            href="/blog/"
+            class:list={{ active: isBlog }}
+            aria-current={isBlogIndex ? "page" : undefined}>Blog</a
+          >
+          <a href={owlAuth.docsUrl}
+            >Docs <span class="ext-arrow" aria-hidden="true">↗</span></a
+          >
+          <a href={organizationUrl}
+            >GitHub <span class="ext-arrow" aria-hidden="true">↗</span></a
+          >
         </nav>
-      </header>
-
-      <slot />
-    </main>
-
-    <footer>
-      <div class="footer-copy">
-        <span>&copy; {new Date().getFullYear()} OwlFoundry</span>
-        <span>Open source software, thoughtfully made.</span>
       </div>
-      <nav class="footer-nav" aria-label="Legal">
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
-      </nav>
+    </header>
+
+    <main id="main" tabindex="-1"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="wordmark" href="/" aria-label="OwlFoundry home">
+              <OwlMark size={26} />
+              <span>OwlFoundry</span>
+            </a>
+            <p>
+              Open-source infrastructure.<br />Built to run on your terms.
+            </p>
+          </div>
+          <nav aria-label="Projects">
+            <p>Projects</p>
+            <ul>
+              {
+                projects.map((project) => (
+                  <li>
+                    <a href={`/#${project.id}`}>{project.name}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+          <nav aria-label="Resources">
+            <p>Resources</p>
+            <ul>
+              <li>
+                <a href={owlAuth.docsUrl}
+                  >Docs <span class="ext-arrow" aria-hidden="true">↗</span></a
+                >
+              </li>
+              <li><a href="/blog/">Blog</a></li>
+              <li><a href="/rss.xml">RSS</a></li>
+              <li>
+                <a href={organizationUrl}
+                  >GitHub <span class="ext-arrow" aria-hidden="true">↗</span></a
+                >
+              </li>
+            </ul>
+          </nav>
+          <nav aria-label="Legal">
+            <p>Legal</p>
+            <ul>
+              <li><a href="/privacy/">Privacy</a></li>
+              <li><a href="/terms/">Terms</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="footer-baseline">
+          <small>&copy; {new Date().getUTCFullYear()} OwlFoundry</small>
+          <small>Self-hosted · Open source</small>
+        </div>
+      </div>
     </footer>
   </body>
 </html>
