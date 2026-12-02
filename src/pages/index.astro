@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CopyCommand from "../components/CopyCommand.astro";
 import OwlAuthArchitecture from "../components/OwlAuthArchitecture.astro";
 import PostList from "../components/PostList.astro";
 import { organizationUrl, owlAuth, projects } from "../data/projects";
@@ -8,10 +7,10 @@ import { publishedPosts } from "../lib/blog";
 
 const recentPosts = (await publishedPosts()).slice(0, 3);
 const principles = [
-  "One durable authority",
-  "Explicit trust boundaries",
-  "Self-hostable by default",
-  "Built for operators and agents",
+  "Self-hosted first",
+  "Clear trust boundaries",
+  "One source of truth",
+  "Operable by people and automation",
 ];
 ---
 
@@ -24,7 +23,8 @@ const principles = [
           Infrastructure <em>you can own.</em>
         </h1>
         <p class="lead">
-          Self-hostable software with clear boundaries, built in the open.
+          Open-source software you deploy and run yourself. Our first project is
+          OwlAuth, authentication for your applications.
         </p>
         <div class="actions">
           <a class="button primary" href={`#${owlAuth.id}`}
@@ -78,10 +78,24 @@ const principles = [
               </div>
               {project.id === owlAuth.id && <OwlAuthArchitecture />}
             </div>
-            <div class="quickstart">
-              <span class="quickstart-label">Install the CLI</span>
-              <CopyCommand command={project.installCommand} />
-            </div>
+            <nav
+              class="project-guides"
+              aria-label={`${project.name} documentation`}
+            >
+              <span class="project-guides-label">Start here</span>
+              <ul>
+                {project.guides.map((guide) => (
+                  <li>
+                    <a href={guide.href}>
+                      {guide.label}{" "}
+                      <span class="ext-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </article>
         ))
       }
@@ -94,19 +108,23 @@ const principles = [
       </ol>
     </section>
 
-    <section class="home-section" aria-labelledby="journal-title">
-      <h2 class="section-label" id="journal-title">Blog</h2>
-      {recentPosts.length > 0 && <PostList posts={recentPosts} />}
-      <div class="journal-strip">
-        <p>Engineering notes and release write-ups.</p>
-        <div class="actions">
-          <a class="text-link" href="/blog/"
-            >Read the blog <span class="arrow-right" aria-hidden="true">→</span
-            ></a
-          >
-          <a class="text-link" href="/rss.xml">RSS</a>
-        </div>
-      </div>
-    </section>
+    {
+      recentPosts.length > 0 && (
+        <section class="home-section" aria-labelledby="journal-title">
+          <h2 class="section-label" id="journal-title">
+            Latest posts
+          </h2>
+          <PostList posts={recentPosts} />
+          <p class="section-more">
+            <a class="text-link" href="/blog/">
+              All posts{" "}
+              <span class="arrow-right" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </p>
+        </section>
+      )
+    }
   </div>
 </BaseLayout>

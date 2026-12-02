@@ -1,31 +1,38 @@
 export const organizationUrl = "https://github.com/owlfoundry";
 
+interface Guide {
+  label: string;
+  href: string;
+}
+
 interface Project {
   id: string;
   name: string;
   category: string;
   summary: string;
   status: string;
-  license: string;
-  stack: string;
   docsUrl: string;
   repoUrl: string;
-  installCommand: string;
+  guides: Guide[];
 }
+
+const owlAuthDocs = "https://owlauth-docs.owlfoundry.org";
 
 export const owlAuth: Project = {
   id: "owlauth",
   name: "OwlAuth",
-  category: "Authentication & identity",
+  category: "Authentication",
   summary:
-    "Self-hostable authentication for related applications: OAuth/OIDC and passwordless sign-in, sessions, tokens, and first-party SDKs.",
+    "Self-hosted authentication for your applications. Sign in with GitHub, Google, any OIDC provider, or passwordless email, with hosted login pages, sessions, and SDKs for TypeScript, Python, and Rust.",
   status: "Beta",
-  license: "BSD-3-Clause",
-  stack: "Rust · PostgreSQL",
-  docsUrl: "https://owlauth-docs.owlfoundry.org",
+  docsUrl: owlAuthDocs,
   repoUrl: `${organizationUrl}/owlauth`,
-  installCommand:
-    "curl -fsSL https://raw.githubusercontent.com/owlfoundry/owlauth/main/scripts/install.sh | sh",
+  guides: [
+    { label: "Architecture", href: `${owlAuthDocs}/guide/architecture` },
+    { label: "Deployment", href: `${owlAuthDocs}/guide/deployment` },
+    { label: "SDKs", href: `${owlAuthDocs}/guide/sdks` },
+    { label: "Releases", href: `${organizationUrl}/owlauth/releases` },
+  ],
 };
 
 export const projects: readonly Project[] = [owlAuth];
