@@ -1,0 +1,343 @@
+<figure class="architecture">
+  <figcaption class="architecture-header">
+    <span class="mono">OwlAuth topology</span>
+    <span class="mono architecture-fig">FIG. 01</span>
+  </figcaption>
+  <div class="architecture-drawing technical-grid">
+    <svg
+      class="arch-wide"
+      viewBox="0 0 560 336"
+      width="560"
+      height="336"
+      role="img"
+      aria-labelledby="arch-wide-title arch-wide-desc"
+    >
+      <title id="arch-wide-title">OwlAuth listener and storage topology</title>
+      <desc id="arch-wide-desc"
+        >Browsers and applications reach the Auth listener through public
+        ingress; it separates the Runtime and Server API routers. Operators, the
+        CLI, and remote HTTP MCP reach the independent Control listener through
+        private ingress. Both listeners share a single PostgreSQL authority with
+        no external cache dependency.</desc
+      >
+      <defs>
+        <marker
+          id="arch-wide-arrow"
+          markerWidth="8"
+          markerHeight="8"
+          refX="6"
+          refY="4"
+          orient="auto"
+          markerUnits="userSpaceOnUse"
+        >
+          <path class="arrow-head" d="M1.5 1.5 6 4l-4.5 2.5"></path>
+        </marker>
+      </defs>
+
+      <rect class="node" x="20" y="14" width="244" height="60" rx="6"></rect>
+      <rect class="node" x="296" y="14" width="244" height="60" rx="6"></rect>
+      <text class="t-title" x="142" y="39">Browsers &amp; Applications</text>
+      <text class="t-tag" x="142" y="60">HOSTED UI · RUNTIME SDKS</text>
+      <text class="t-title" x="418" y="39">Operators &amp; Agents</text>
+      <text class="t-tag" x="418" y="60">CONSOLE · CLI · REMOTE MCP</text>
+
+      <path class="wire" d="M142 74v34" marker-end="url(#arch-wide-arrow)"
+      ></path>
+      <path class="wire" d="M418 74v34" marker-end="url(#arch-wide-arrow)"
+      ></path>
+      <rect class="pill" x="84" y="82" width="116" height="18" rx="9"></rect>
+      <text class="t-pill" x="142" y="94.5">PUBLIC INGRESS</text>
+      <rect class="pill" x="356" y="82" width="124" height="18" rx="9"></rect>
+      <text class="t-pill" x="418" y="94.5">PRIVATE INGRESS</text>
+
+      <rect class="node" x="20" y="112" width="244" height="96" rx="6"></rect>
+      <rect
+        class="node node-dashed"
+        x="296"
+        y="112"
+        width="244"
+        height="96"
+        rx="6"></rect>
+
+      <circle class="dot-accent" cx="37" cy="132" r="3.5"></circle>
+      <text class="t-title t-start" x="48" y="137">Auth Listener</text>
+      <text class="t-meta" x="250" y="136">PROJECT AUTH</text>
+      <rect class="router" x="32" y="149" width="106" height="47" rx="4"></rect>
+      <rect class="router" x="146" y="149" width="106" height="47" rx="4"
+      ></rect>
+      <text class="t-router" x="85" y="169">Runtime</text>
+      <text class="t-tag" x="85" y="186">PKCE · SESSIONS</text>
+      <text class="t-router" x="199" y="169">Server API</text>
+      <text class="t-tag" x="199" y="186">SERVER KEYS</text>
+
+      <circle class="dot-ink" cx="313" cy="132" r="3.5"></circle>
+      <text class="t-title t-start" x="324" y="137">Control Listener</text>
+      <text class="t-meta" x="526" y="136">OPERATOR KEY</text>
+      <rect class="router" x="308" y="149" width="220" height="47" rx="4"
+      ></rect>
+      <text class="t-router" x="418" y="169">Administration</text>
+      <text class="t-tag" x="418" y="186">PROJECTS · USERS · KEYS</text>
+
+      <path class="wire" d="M142 208v24h276v-24"></path>
+      <path class="wire" d="M280 232v22" marker-end="url(#arch-wide-arrow)"
+      ></path>
+      <circle class="junction" cx="280" cy="232" r="3.5"></circle>
+
+      <rect class="store" x="72" y="258" width="416" height="64" rx="6"></rect>
+      <rect class="store-edge" x="72.6" y="258.6" width="5" height="62.8" rx="2"
+      ></rect>
+      <text class="t-store" x="280" y="285">Single PostgreSQL Authority</text>
+      <text class="t-store-tag" x="280" y="306"
+        >DURABLE STATE · ISOLATED POOLS · NO EXTERNAL CACHE</text
+      >
+    </svg>
+
+    <svg
+      class="arch-compact"
+      viewBox="0 0 340 276"
+      width="340"
+      height="276"
+      role="img"
+      aria-labelledby="arch-compact-title arch-compact-desc"
+    >
+      <title id="arch-compact-title">
+        OwlAuth listener and storage topology
+      </title>
+      <desc id="arch-compact-desc"
+        >Applications use the Auth listener with Runtime and Server API routers.
+        Operators and agents use the independent Control listener. Both share a
+        single PostgreSQL authority.</desc
+      >
+      <defs>
+        <marker
+          id="arch-compact-arrow"
+          markerWidth="8"
+          markerHeight="8"
+          refX="6"
+          refY="4"
+          orient="auto"
+          markerUnits="userSpaceOnUse"
+        >
+          <path class="arrow-head" d="M1.5 1.5 6 4l-4.5 2.5"></path>
+        </marker>
+      </defs>
+
+      <rect class="node" x="6" y="6" width="158" height="46" rx="6"></rect>
+      <rect class="node" x="176" y="6" width="158" height="46" rx="6"></rect>
+      <text class="t-title" x="85" y="34">Apps &amp; Browsers</text>
+      <text class="t-title" x="255" y="34">Operators &amp; Agents</text>
+
+      <path class="wire" d="M85 52v30" marker-end="url(#arch-compact-arrow)"
+      ></path>
+      <path class="wire" d="M255 52v30" marker-end="url(#arch-compact-arrow)"
+      ></path>
+
+      <rect class="node" x="6" y="86" width="158" height="66" rx="6"></rect>
+      <rect
+        class="node node-dashed"
+        x="176"
+        y="86"
+        width="158"
+        height="66"
+        rx="6"></rect>
+      <text class="t-title" x="85" y="113">Auth Listener</text>
+      <text class="t-tag" x="85" y="135">RUNTIME · SERVER API</text>
+      <text class="t-title" x="255" y="113">Control Listener</text>
+      <text class="t-tag" x="255" y="135">ADMINISTRATION</text>
+
+      <path class="wire" d="M85 152v24h170v-24"></path>
+      <path class="wire" d="M170 176v22" marker-end="url(#arch-compact-arrow)"
+      ></path>
+      <circle class="junction" cx="170" cy="176" r="3.5"></circle>
+
+      <rect class="store" x="18" y="202" width="304" height="62" rx="6"></rect>
+      <rect class="store-edge" x="18.6" y="202.6" width="5" height="60.8" rx="2"
+      ></rect>
+      <text class="t-store" x="170" y="229">PostgreSQL Authority</text>
+      <text class="t-store-tag" x="170" y="249">NO EXTERNAL CACHE</text>
+    </svg>
+  </div>
+</figure>
+
+<style>
+  .architecture {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .architecture-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.68rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--quiet);
+  }
+
+  .architecture-header .mono:first-child {
+    color: var(--ink);
+  }
+
+  .architecture-fig {
+    font-size: 0.68rem;
+  }
+
+  .architecture-drawing {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: clamp(0.6rem, 2vw, 1.25rem);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .arch-compact {
+    display: none;
+  }
+
+  @media (max-width: 30rem) {
+    .arch-wide {
+      display: none;
+    }
+
+    .arch-compact {
+      display: block;
+    }
+  }
+
+  .node {
+    fill: var(--surface);
+    stroke: var(--line-strong);
+  }
+
+  .node-dashed {
+    stroke-dasharray: 4 3;
+  }
+
+  .router {
+    fill: var(--quiet);
+    stroke: var(--line);
+  }
+
+  .pill {
+    fill: var(--surface);
+    stroke: var(--line);
+  }
+
+  .store {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+    stroke-width: 1.25;
+  }
+
+  .store-edge,
+  .dot-accent {
+    fill: var(--accent);
+  }
+
+  .dot-ink {
+    fill: var(--ink);
+  }
+
+  .wire {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+  }
+
+  .arrow-head {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .junction {
+    fill: var(--surface);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
+
+  text {
+    text-anchor: middle;
+  }
+
+  .t-start {
+    text-anchor: start;
+  }
+
+  .t-title,
+  .t-router,
+  .t-store {
+    fill: var(--ink);
+    font-family: "Inter Variable", Inter, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .t-title {
+    font-size: 15.5px;
+    font-weight: 650;
+  }
+
+  .t-router {
+    font-size: 13.5px;
+    font-weight: 610;
+  }
+
+  .t-store {
+    font-size: 16px;
+    font-weight: 680;
+  }
+
+  .t-tag,
+  .t-pill,
+  .t-meta,
+  .t-store-tag {
+    font-family: var(--mono);
+    font-weight: 540;
+    letter-spacing: 0.03em;
+  }
+
+  .t-tag {
+    fill: var(--subtle);
+    font-size: 10.5px;
+  }
+
+  .t-pill {
+    fill: var(--subtle);
+    font-size: 10px;
+  }
+
+  .t-meta {
+    fill: var(--subtle);
+    font-size: 10px;
+    text-anchor: end;
+  }
+
+  .t-store-tag {
+    fill: var(--accent-hover);
+    font-size: 10.5px;
+  }
+
+  .arch-compact .t-title {
+    font-size: 14px;
+  }
+
+  .arch-compact .t-store {
+    font-size: 15px;
+  }
+</style>
