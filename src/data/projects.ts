@@ -23,11 +23,13 @@ export const owlAuth: Project = {
   name: "OwlAuth",
   category: "Authentication",
   summary:
-    "Self-hosted authentication for your applications. Sign in with GitHub, Google, any OIDC provider, or passwordless email, with hosted login pages, sessions, and SDKs for TypeScript, Python, and Rust.",
+    "Self-hosted, project-scoped authentication backed by PostgreSQL\u00A017. Ships as one Rust binary with an embedded sign-in UI and admin console, OIDC, GitHub, and passwordless email sign-in, and SDKs for TypeScript, Python, and Rust.",
   status: "Beta",
   docsUrl: owlAuthDocs,
   repoUrl: `${organizationUrl}/owlauth`,
   guides: [
+    { label: "Get started", href: `${owlAuthDocs}/guide/getting-started` },
+    { label: "UI & Console", href: `${owlAuthDocs}/guide/web-surfaces` },
     { label: "Architecture", href: `${owlAuthDocs}/guide/architecture` },
     { label: "Deployment", href: `${owlAuthDocs}/guide/deployment` },
     { label: "SDKs", href: `${owlAuthDocs}/guide/sdks` },
