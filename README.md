@@ -25,6 +25,21 @@ pnpm check:worker
 
 [Lefthook](https://github.com/evilmartians/lefthook) installs Git hooks during dependency installation. Commits run the quality suite, and pushes run a production build.
 
+## Brand assets
+
+This repository is the canonical home for unified OwlFoundry brand assets (shared across `owlfoundry.org`, OwlAuth, OwlSpace, GitHub, and OAuth applications). All files under `public/brand/` are also served directly at `https://owlfoundry.org/brand/`:
+
+| File                                     | Public URL                                               | Size / format        | Intended use                                                             |
+| ---------------------------------------- | -------------------------------------------------------- | -------------------- | ------------------------------------------------------------------------ |
+| `public/brand/owlfoundry-icon.svg`       | `https://owlfoundry.org/brand/owlfoundry-icon.svg`       | `64×64` SVG          | Canonical vector mark (matches `public/favicon.svg`)                     |
+| `public/brand/owlfoundry-icon-1024.png`  | `https://owlfoundry.org/brand/owlfoundry-icon-1024.png`  | `1024×1024` RGBA PNG | High-resolution master icon (rounded square, transparent corners)        |
+| `public/brand/owlfoundry-icon-512.png`   | `https://owlfoundry.org/brand/owlfoundry-icon-512.png`   | `512×512` RGBA PNG   | App, OAuth, chat, and web icon (rounded square)                          |
+| `public/brand/owlfoundry-avatar-512.png` | `https://owlfoundry.org/brand/owlfoundry-avatar-512.png` | `512×512` RGB PNG    | Full-bleed dark square for GitHub Org and circular-cropped avatars       |
+| `public/brand/owlfoundry-mark-512.png`   | `https://owlfoundry.org/brand/owlfoundry-mark-512.png`   | `512×512` RGBA PNG   | Standalone dark mark on transparent background for light docs and slides |
+| `public/owlfoundry-oauth-logo.png`       | `https://owlfoundry.org/owlfoundry-oauth-logo.png`       | `120×120` RGBA PNG   | OAuth consent screen logo                                                |
+
+Core brand colors: deep ink `#13201c`, paper white `#f7faf9`, primary teal `#0f766e`, and dark-surface teal accent `#2dd4bf`.
+
 ## Blog
 
 Create `src/content/blog/<slug>.md` using a lowercase, hyphen-separated filename. Start with this frontmatter, then write the article below it in Markdown:
