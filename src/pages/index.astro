@@ -2,7 +2,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import OwlAuthArchitecture from "../components/OwlAuthArchitecture.astro";
 import PostList from "../components/PostList.astro";
-import { organizationUrl, owlAuth, projects } from "../data/projects";
+import {
+  discordUrl,
+  organizationUrl,
+  owlAuth,
+  projects,
+} from "../data/projects";
 import { publishedPosts } from "../lib/blog";
 
 const recentPosts = (await publishedPosts()).slice(0, 3);
@@ -33,6 +38,9 @@ const principles = [
           >
           <a class="button" href={organizationUrl}
             >GitHub <span class="ext-arrow" aria-hidden="true">↗</span></a
+          >
+          <a class="button" href={discordUrl}
+            >Discord <span class="ext-arrow" aria-hidden="true">↗</span></a
           >
         </div>
       </section>

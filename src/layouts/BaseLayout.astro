@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import OwlMark from "../components/OwlMark.astro";
-import { organizationUrl, owlAuth } from "../data/projects";
+import { discordUrl, organizationUrl, owlAuth } from "../data/projects";
 
 interface Props {
   title?: string;
@@ -85,6 +85,9 @@ const isBlogIndex = Astro.url.pathname === "/blog/";
           <a href={organizationUrl}
             >GitHub <span class="ext-arrow" aria-hidden="true">↗</span></a
           >
+          <a href={discordUrl}
+            >Discord <span class="ext-arrow" aria-hidden="true">↗</span></a
+          >
         </nav>
       </div>
     </header>
@@ -105,6 +108,7 @@ const isBlogIndex = Astro.url.pathname === "/blog/";
           <a href="/blog/">Blog</a>
           <a href="/rss.xml">RSS</a>
           <a href={organizationUrl}>GitHub</a>
+          <a href={discordUrl}>Discord</a>
           <a href="/privacy/">Privacy</a>
           <a href="/terms/">Terms</a>
         </nav>

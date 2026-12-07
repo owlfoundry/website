@@ -1,4 +1,5 @@
 export const organizationUrl = "https://github.com/owlfoundry";
+export const discordUrl = "https://discord.gg/b2B6SgHyxb";
 
 interface Guide {
   label: string;
