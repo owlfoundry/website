@@ -1,0 +1,82 @@
+---
+import Architecture from "./Architecture.astro";
+---
+
+<Architecture
+  name="OwlSpace"
+  title="OwlSpace coordination and execution topology"
+  description="Browsers, Remote MCP clients, and enrolled machines reach a thin WebSocket Gateway. It holds connections and forwards requests to a stateless Rust Core. Core checks permissions, records coordination state in PostgreSQL 17, and stores immutable file bytes separately. Agents execute in their own runtimes."
+>
+  <g slot="wide">
+    <rect class="node" x="20" y="14" width="244" height="60" rx="6"></rect>
+    <rect class="node" x="296" y="14" width="244" height="60" rx="6"></rect>
+    <text class="t-title" x="142" y="39">Browsers &amp; Remote MCP</text>
+    <text class="t-tag" x="142" y="60">PWA · MCP CLIENTS</text>
+    <text class="t-title" x="418" y="39">Enrolled Machines</text>
+    <text class="t-tag" x="418" y="60">BYO AGENTS · CLI DAEMON</text>
+
+    <path class="wire" d="M142 74v22" marker-end="url(#owlspace-wide-arrow)"
+    ></path>
+    <path class="wire" d="M418 74v22" marker-end="url(#owlspace-wide-arrow)"
+    ></path>
+    <rect class="node" x="20" y="100" width="520" height="48" rx="6"></rect>
+    <circle class="dot-ink" cx="39" cy="124" r="3.5"></circle>
+    <text class="t-title t-start" x="51" y="129">Thin WebSocket Gateway</text>
+    <text class="t-meta" x="522" y="128">CONNECTIONS · KEEPALIVES</text>
+
+    <path class="wire" d="M280 148v24" marker-end="url(#owlspace-wide-arrow)"
+    ></path>
+    <rect class="node" x="20" y="176" width="520" height="48" rx="6"></rect>
+    <circle class="dot-accent" cx="39" cy="200" r="3.5"></circle>
+    <text class="t-title t-start" x="51" y="205">Stateless Rust Core</text>
+    <text class="t-meta" x="522" y="204">AUTHZ · KANBAN · WORKFLOW · MCP</text>
+
+    <path class="wire" d="M174 224v30" marker-end="url(#owlspace-wide-arrow)"
+    ></path>
+    <path class="wire" d="M446 224v30" marker-end="url(#owlspace-wide-arrow)"
+    ></path>
+    <rect class="store" x="20" y="258" width="308" height="64" rx="6"></rect>
+    <rect class="store-edge" x="20.6" y="258.6" width="5" height="62.8" rx="2"
+    ></rect>
+    <text class="t-store" x="174" y="285">PostgreSQL 17</text>
+    <text class="t-store-tag" x="174" y="306">DURABLE COORDINATION STATE</text>
+    <rect class="node" x="352" y="258" width="188" height="64" rx="6"></rect>
+    <text class="t-title" x="446" y="285">Payload Store</text>
+    <text class="t-tag" x="446" y="306">IMMUTABLE FILES</text>
+  </g>
+  <g slot="compact">
+    <rect class="node" x="6" y="6" width="158" height="46" rx="6"></rect>
+    <rect class="node" x="176" y="6" width="158" height="46" rx="6"></rect>
+    <text class="t-title" x="85" y="25">Browsers &amp; MCP</text>
+    <text class="t-tag" x="85" y="43">PWA · MCP CLIENTS</text>
+    <text class="t-title" x="255" y="25">Enrolled Machines</text>
+    <text class="t-tag" x="255" y="43">BYO AGENTS · CLI</text>
+
+    <path class="wire" d="M85 52v18" marker-end="url(#owlspace-compact-arrow)"
+    ></path>
+    <path class="wire" d="M255 52v18" marker-end="url(#owlspace-compact-arrow)"
+    ></path>
+    <rect class="node" x="6" y="74" width="328" height="46" rx="6"></rect>
+    <text class="t-title" x="170" y="93">Thin WebSocket Gateway</text>
+    <text class="t-tag" x="170" y="111">CONNECTIONS · KEEPALIVES</text>
+
+    <path class="wire" d="M170 120v18" marker-end="url(#owlspace-compact-arrow)"
+    ></path>
+    <rect class="node" x="6" y="142" width="328" height="46" rx="6"></rect>
+    <text class="t-title" x="170" y="161">Stateless Rust Core</text>
+    <text class="t-tag" x="170" y="179">AUTHZ · KANBAN · WORKFLOW · MCP</text>
+
+    <path class="wire" d="M85 188v20" marker-end="url(#owlspace-compact-arrow)"
+    ></path>
+    <path class="wire" d="M255 188v20" marker-end="url(#owlspace-compact-arrow)"
+    ></path>
+    <rect class="store" x="6" y="212" width="158" height="58" rx="6"></rect>
+    <rect class="store-edge" x="6.6" y="212.6" width="5" height="56.8" rx="2"
+    ></rect>
+    <text class="t-store" x="85" y="236">PostgreSQL 17</text>
+    <text class="t-store-tag" x="85" y="255">COORDINATION STATE</text>
+    <rect class="node" x="176" y="212" width="158" height="58" rx="6"></rect>
+    <text class="t-title" x="255" y="236">Payload Store</text>
+    <text class="t-tag" x="255" y="255">IMMUTABLE FILES</text>
+  </g>
+</Architecture>

@@ -1,0 +1,99 @@
+---
+import Architecture from "./Architecture.astro";
+---
+
+<Architecture
+  name="OwlAgent"
+  title="OwlAgent in-process SDK and execution harness"
+  description="Host applications such as backend services, CLI and TUI agents, desktop apps, and OwlSpace Hosted Flow supply scoped bindings and commit checkpoints. The typed Rust SDK defines agents, models, and outputs. The harness runs them with host-authorized tools, multiple sandbox mounts, browsers, and Computer Use. An optional AG-UI 1.0 display can resume from its journal."
+>
+  <g slot="wide">
+    <rect class="node" x="20" y="14" width="520" height="60" rx="6"></rect>
+    <text class="t-title" x="280" y="39">Host Applications</text>
+    <text class="t-tag" x="280" y="60"
+      >SERVICES · CLI / TUI · DESKTOP · OWLSPACE HOSTED FLOW</text
+    >
+
+    <path class="wire" d="M142 74v38" marker-end="url(#owlagent-wide-arrow)"
+    ></path>
+    <path class="wire" d="M418 116V78" marker-end="url(#owlagent-wide-arrow)"
+    ></path>
+    <rect class="pill" x="80" y="86" width="124" height="18" rx="9"></rect>
+    <text class="t-pill" x="142" y="98.5">SCOPED BINDINGS</text>
+    <rect class="pill" x="348" y="86" width="140" height="18" rx="9"></rect>
+    <text class="t-pill" x="418" y="98.5">CHECKPOINT COMMIT</text>
+
+    <rect class="store" x="20" y="116" width="520" height="104" rx="6"></rect>
+    <rect class="node" x="32" y="128" width="496" height="34" rx="4"></rect>
+    <circle class="dot-ink" cx="49" cy="145" r="3.5"></circle>
+    <text class="t-title t-start" x="61" y="150">Typed Agent SDK</text>
+    <text class="t-meta" x="514" y="149">AGENTS · OUTPUTS · MODELS</text>
+    <circle class="dot-accent" cx="49" cy="190" r="3.5"></circle>
+    <text class="t-store t-start" x="61" y="195">Execution Harness</text>
+    <text class="t-meta" x="514" y="194"
+      >AUTHORITY · CHECKPOINTS · STEERING · SANDBOXES</text
+    >
+
+    <path class="wire" d="M142 220v34" marker-end="url(#owlagent-wide-arrow)"
+    ></path>
+    <path
+      class="wire wire-dashed"
+      d="M418 220v34"
+      marker-end="url(#owlagent-wide-arrow)"></path>
+    <rect class="node" x="20" y="258" width="244" height="64" rx="6"></rect>
+    <rect
+      class="node node-dashed"
+      x="296"
+      y="258"
+      width="244"
+      height="64"
+      rx="6"></rect>
+    <text class="t-title" x="142" y="285">Providers &amp; Runtimes</text>
+    <text class="t-tag" x="142" y="306">LLM · EIP v1 · CDP · MCP</text>
+    <text class="t-title" x="418" y="285">AG-UI 1.0 Display</text>
+    <text class="t-tag" x="418" y="306">OPTIONAL · RESUMABLE</text>
+  </g>
+  <g slot="compact">
+    <rect class="node" x="6" y="6" width="328" height="46" rx="6"></rect>
+    <text class="t-title" x="170" y="25">Host Applications</text>
+    <text class="t-tag" x="170" y="43"
+      >SERVICES · CLI / TUI · DESKTOP · OWLSPACE FLOW</text
+    >
+
+    <path class="wire" d="M85 52v34" marker-end="url(#owlagent-compact-arrow)"
+    ></path>
+    <path class="wire" d="M255 90V56" marker-end="url(#owlagent-compact-arrow)"
+    ></path>
+    <rect class="pill" x="25" y="62" width="120" height="18" rx="9"></rect>
+    <text class="t-pill" x="85" y="74.5">SCOPED BINDINGS</text>
+    <rect class="pill" x="188" y="62" width="134" height="18" rx="9"></rect>
+    <text class="t-pill" x="255" y="74.5">CHECKPOINT COMMIT</text>
+
+    <rect class="store" x="6" y="90" width="328" height="96" rx="6"></rect>
+    <rect class="node" x="14" y="98" width="312" height="32" rx="4"></rect>
+    <text class="t-title" x="170" y="119">Typed Agent SDK</text>
+    <text class="t-store" x="170" y="152">Execution Harness</text>
+    <text class="t-store-tag" x="170" y="171"
+      >CHECKPOINTS · STEERING · SANDBOXES</text
+    >
+
+    <path class="wire" d="M85 186v22" marker-end="url(#owlagent-compact-arrow)"
+    ></path>
+    <path
+      class="wire wire-dashed"
+      d="M255 186v22"
+      marker-end="url(#owlagent-compact-arrow)"></path>
+    <rect class="node" x="6" y="212" width="158" height="58" rx="6"></rect>
+    <rect
+      class="node node-dashed"
+      x="176"
+      y="212"
+      width="158"
+      height="58"
+      rx="6"></rect>
+    <text class="t-title" x="85" y="236">Providers &amp; Tools</text>
+    <text class="t-tag" x="85" y="255">LLM · EIP · CDP · MCP</text>
+    <text class="t-title" x="255" y="236">AG-UI 1.0 Display</text>
+    <text class="t-tag" x="255" y="255">OPTIONAL · RESUMABLE</text>
+  </g>
+</Architecture>
