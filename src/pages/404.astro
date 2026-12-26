@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { owlAuth } from "../data/projects";
 ---
 
 <BaseLayout
@@ -16,8 +15,9 @@ import { owlAuth } from "../data/projects";
         <a class="button primary" href="/"
           ><span aria-hidden="true">←</span> Home</a
         >
-        <a class="button" href={owlAuth.docsUrl}
-          >OwlAuth docs <span class="ext-arrow" aria-hidden="true">↗</span></a
+        <a class="button" href="/#projects"
+          >Explore projects <span class="arrow-right" aria-hidden="true">→</span
+          ></a
         >
       </div>
     </section>

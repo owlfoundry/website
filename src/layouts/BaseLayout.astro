@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import OwlMark from "../components/OwlMark.astro";
-import { discordUrl, organizationUrl, owlAuth } from "../data/projects";
+import { discordUrl, organizationUrl } from "../data/projects";
 
 interface Props {
   title?: string;
@@ -11,7 +11,7 @@ interface Props {
 
 const {
   title = "OwlFoundry — Open-source infrastructure",
-  description = "OwlFoundry builds self-hostable, open-source infrastructure with clear boundaries.",
+  description = "OwlFoundry builds open-source infrastructure: OwlAgent for embedded Rust agents, OwlSpace for cross-machine collaboration, and OwlAuth for self-hosted sign-in.",
   type = "website",
 } = Astro.props;
 
@@ -79,9 +79,6 @@ const isBlogIndex = Astro.url.pathname === "/blog/";
             class:list={{ active: isBlog }}
             aria-current={isBlogIndex ? "page" : undefined}>Blog</a
           >
-          <a href={owlAuth.docsUrl}
-            >Docs <span class="ext-arrow" aria-hidden="true">↗</span></a
-          >
           <a href={organizationUrl}
             >GitHub <span class="ext-arrow" aria-hidden="true">↗</span></a
           >
@@ -104,7 +101,7 @@ const isBlogIndex = Astro.url.pathname === "/blog/";
           <small>&copy; {new Date().getUTCFullYear()}</small>
         </div>
         <nav class="footer-nav" aria-label="Footer">
-          <a href={owlAuth.docsUrl}>Docs</a>
+          <a href="/#projects">Projects</a>
           <a href="/blog/">Blog</a>
           <a href="/rss.xml">RSS</a>
           <a href={organizationUrl}>GitHub</a>
