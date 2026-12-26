@@ -30,7 +30,7 @@ export const projects: readonly Project[] = [
     category: "Agent SDK & Harness",
     summary:
       "Embed a typed Rust agent SDK and production execution harness in your process. Grant each run access to sandbox mounts, browsers, and Computer Use. Commit checkpoints in your own storage and stream progress to an optional AG-UI 1.0 display.",
-    status: "v0.1",
+    status: "v0.2",
     primary: { label: "Read the docs", href: owlAgentDocs },
     secondary: [
       { label: "Source", href: `${organizationUrl}/owlagent` },
