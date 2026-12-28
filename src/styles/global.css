@@ -421,20 +421,8 @@ a:hover > .arrow-down {
   min-width: 0;
 }
 .project-name {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.9rem;
   margin-block: 0.5rem 1rem;
   font-size: clamp(2.6rem, 5vw, 3.9rem);
-}
-.status-badge {
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-hover);
-  font: 560 0.72rem/1.4 var(--mono);
-  letter-spacing: 0.04em;
 }
 .project-summary {
   max-width: 38rem;
