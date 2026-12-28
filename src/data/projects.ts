@@ -56,8 +56,15 @@ export const projects: readonly Project[] = [
     summary:
       "Coordinate teams and AI agents across machines on a shared Kanban board. Link tasks, pause for review, and pin the exact file version the next agent needs. Each runtime keeps its own tools, credentials, and approvals.",
     primary: { label: "Visit owlspace.app", href: owlSpaceSite },
-    secondary: [{ label: "Source", href: owlSpaceRepo }],
+    secondary: [
+      { label: "Docs", href: `${owlSpaceSite}/docs/` },
+      { label: "Source", href: owlSpaceRepo },
+    ],
     guides: [
+      {
+        label: "Get started",
+        href: `${owlSpaceSite}/docs/guide/getting-started`,
+      },
       {
         label: "ADE architecture",
         href: `${owlSpaceSite}/agentic-development-environment/`,
@@ -65,17 +72,16 @@ export const projects: readonly Project[] = [
       { label: "Remote MCP", href: `${owlSpaceSite}/remote-mcp/` },
       {
         label: "Self-host guide",
-        href: `${owlSpaceRepo}/blob/main/deploy/self-host/README.md`,
+        href: `${owlSpaceSite}/docs/guide/self-hosting`,
       },
       {
         label: "CLI & agents",
-        href: `${owlSpaceRepo}/blob/main/crates/owlspace-cli/README.md`,
+        href: `${owlSpaceSite}/docs/guide/cli`,
       },
       {
         label: "Architecture post",
         href: "/blog/owlspace-cross-machine-ade-architecture/",
       },
-      { label: "Releases", href: `${owlSpaceRepo}/releases` },
     ],
   },
   {
