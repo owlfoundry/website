@@ -12,6 +12,7 @@ const blog = defineCollection({
     tags: z.array(z.string().trim().min(1)).default([]),
     author: z.string().trim().min(1).default("OwlFoundry"),
     draft: z.boolean().default(false),
+    starterPrompt: z.string().trim().min(1).optional(),
   }),
 });
 

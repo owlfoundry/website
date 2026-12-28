@@ -54,7 +54,7 @@ export const projects: readonly Project[] = [
     name: "OwlSpace",
     category: "Agentic Workspace",
     summary:
-      "Coordinate people and coding agents across machines on a shared Kanban board. Link tasks, pause for review, and pin the exact file version the next agent needs. Each runtime keeps its own tools, credentials, and approvals.",
+      "Coordinate teams and AI agents across machines on a shared Kanban board. Link tasks, pause for review, and pin the exact file version the next agent needs. Each runtime keeps its own tools, credentials, and approvals.",
     primary: { label: "Visit owlspace.app", href: owlSpaceSite },
     secondary: [{ label: "Source", href: owlSpaceRepo }],
     guides: [

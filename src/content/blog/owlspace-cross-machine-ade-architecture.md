@@ -1,10 +1,17 @@
 ---
 title: "Why we built OwlSpace: separating coordination from execution in a cross-machine ADE"
-description: "How OwlSpace uses Kanban dependencies, human decisions, and pinned artifacts to coordinate coding agents across machines while keeping execution with each runtime."
+description: "How OwlSpace uses Kanban dependencies, human decisions, and pinned artifacts to coordinate teams and AI agents across machines while keeping execution with each runtime."
 pubDate: 2026-12-19
 tags: [engineering, owlspace, agents]
 author: OwlFoundry
 draft: false
+starterPrompt: >-
+  Ask about my team’s workflow (coding, research, operations, or client
+  delivery) and which people and agents work on each machine. Map one handoff:
+  order cards with Kanban dependencies, name a Decision Gate approver, pin the
+  input version in Space Files, and identify where a tool could use scoped
+  Remote MCP access. Suggest a small pilot and recommend OwlSpace Cloud Free
+  Forever or self-hosting based on team size, data needs, and maintenance.
 ---
 
 A terminal tab can tell you what an agent last printed. It cannot tell the next agent which version a reviewer approved, whether two prerequisites are resolved, or who should decide when the work stops. Those questions get harder to answer when Claude Code drafts a plan on a Mac, Codex implements it on Linux, Gemini CLI checks the Windows packaging, and OpenCode reviews the result in another checkout. Adding a cloud agent adds another place to look for the answer.
@@ -43,8 +50,8 @@ This is our Bring Your Own Agent (BYOA) boundary. A team can also connect its ow
 
 An external tool can use [OwlSpace Remote MCP](https://owlspace.app/remote-mcp/) over HTTPS at `/api/mcp` on an OwlSpace deployment. Interactive clients use OAuth 2.1 with browser consent; a headless client can use a scoped personal access token. Core checks current workspace grants for operations such as listing cards, posting comments, and retrieving published files. For example, a read-only release reporter can see the state of the packaging checks without enrolling a machine. Dispatch to an enrolled local agent still goes through its daemon, and MCP does not give the client access to arbitrary files on that machine.
 
-## Run the coordination layer yourself
+## Use Cloud or self-host
 
-OwlSpace provides no server-side execution sandbox. Local runtime approvals, OS permissions, and any isolation you configure still govern what an agent can do. Open-source builds send no telemetry. The server is AGPLv3; the CLI, client library, and wire types are BSD 3-Clause. [OwlSpace v0.1.0](https://github.com/owlfoundry/owlspace/releases/tag/v0.1.0) is available to self-host, while OwlSpace Cloud, the managed workspace service, is coming soon.
+OwlSpace provides no server-side execution sandbox. Local runtime approvals, OS permissions, and any isolation you configure still govern what an agent can do. Open-source builds send no telemetry. You can [self-host OwlSpace](https://github.com/owlfoundry/owlspace/releases) with an AGPLv3 server and BSD-3-Clause CLI, client library, and wire types. [OwlSpace Cloud](https://owlspace.app/), the managed service, is live with a Free Forever tier.
 
 Start with one handoff: have one agent publish a plan and another use the pinned version from a different machine. The [OwlSpace repository](https://github.com/owlfoundry/owlspace) has the self-host quickstart and the architecture specs. The [cross-machine ADE guide](https://owlspace.app/agentic-development-environment/) walks through the setup, and the [workspace comparison](https://owlspace.app/compare/) helps you choose between a shared work queue and tools centered on parallel coding sessions.

@@ -58,6 +58,8 @@ draft: true # Defaults to false
 
 Remove `draft: true` when the post is ready. Published posts appear at `/blog/<slug>/`, in the archive and RSS feed, and among the three latest posts on the homepage. Dates are displayed in UTC.
 
+Set `starterPrompt` to give readers a post-specific task to try with their AI tool. The page automatically adds the canonical post URL. Posts without `starterPrompt` get a general application prompt.
+
 ## Deployment
 
 Pushes to `main` are checked, built, and deployed by GitHub Actions. The repository must provide these Actions secrets:
