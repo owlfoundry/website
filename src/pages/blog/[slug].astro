@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {
   formatDate,
+  postPath,
   publishedPosts,
   readingTime,
   type BlogPost,
@@ -21,7 +22,21 @@ interface Props {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, description, pubDate, updatedDate, author, tags } = post.data;
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  author,
+  tags,
+  starterPrompt,
+} = post.data;
+const postUrl = new URL(postPath(post), Astro.site ?? Astro.url);
+const promptTask =
+  starterPrompt ??
+  "Summarize the main idea, then ask about a problem I’m working on. Suggest one concrete way to apply the idea, what I’d need to try it, and how I could tell whether it helped.";
+const prompt = `Read this post: ${postUrl}\n\n${promptTask}`;
+const encodedPrompt = encodeURIComponent(prompt);
 ---
 
 <BaseLayout
@@ -62,6 +77,41 @@ const { title, description, pubDate, updatedDate, author, tags } = post.data;
       }
     </header>
     <div class="prose"><Content /></div>
+    <section class="prompt-box" aria-labelledby="ai-prompt-heading">
+      <h2 id="ai-prompt-heading">Ask your AI / agent about this post</h2>
+      <p id="ai-starter-prompt" class="prompt-text">{prompt}</p>
+      <div class="actions">
+        <button class="button primary" id="copy-ai-prompt" type="button" hidden
+          >Copy prompt</button
+        >
+        <div class="actions">
+          <a
+            class="text-link"
+            href={`https://chatgpt.com/?q=${encodedPrompt}&hints=search`}
+            target="_blank"
+            rel="noopener noreferrer">ChatGPT</a
+          >
+          <a
+            class="text-link"
+            href={`https://claude.ai/new?q=${encodedPrompt}`}
+            target="_blank"
+            rel="noopener noreferrer">Claude</a
+          >
+          <a
+            class="text-link"
+            href={`https://www.perplexity.ai/search?q=${encodedPrompt}`}
+            target="_blank"
+            rel="noopener noreferrer">Perplexity</a
+          >
+        </div>
+      </div>
+      <p id="ai-prompt-status" class="prompt-help" role="status"></p>
+      <p class="prompt-help">
+        Paste the prompt into Gemini, Gemini CLI, Claude Code, Codex, OpenCode,
+        or any local agent.
+      </p>
+    </section>
+    <script is:inline type="module" src="/copy-starter-prompt.js"></script>
     <footer class="article-footer">
       <a class="text-link" href="/blog/"
         ><span aria-hidden="true">←</span> All posts</a
@@ -70,3 +120,38 @@ const { title, description, pubDate, updatedDate, author, tags } = post.data;
     </footer>
   </article>
 </BaseLayout>
+
+<style>
+  .prompt-box {
+    margin-top: 3rem;
+    padding: clamp(1.1rem, 4vw, 1.6rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .prompt-box h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.5rem, 3vw, 1.85rem);
+  }
+  .prompt-text {
+    margin-block: 0.9rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius);
+    background: var(--quiet);
+    color: var(--muted);
+    font-size: 0.9rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .prompt-box button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .prompt-help {
+    color: var(--subtle);
+    font-size: 0.85rem;
+  }
+  .prompt-help:not(:empty) {
+    margin-top: 0.5rem;
+  }
+</style>
